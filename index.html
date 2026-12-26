@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guitar Tuner</title>
+<meta name="description" content="Free guitar tuner in your browser. Pick Drop D or any tuning, or set every string yourself.">
+<meta name="theme-color" content="#32101b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <label class="tuning"><span class="sr">Tuning</span><select id="tuning"></select></label>
+  <label class="a4">A = <input id="a4" type="number" inputmode="numeric" min="415" max="466" step="1" value="440"> Hz</label>
+</header>
+
+<main>
+  <section class="stage" aria-label="Tuner">
+    <p id="note" class="note"></p>
+    <div class="meter" aria-hidden="true">
+      <div class="ticks"></div><div class="slot"></div><div id="marker" class="marker"></div>
+      <span class="low">too low</span><span class="high">too high</span>
+    </div>
+    <h1 id="say" class="say">Ready to tune</h1>
+    <p id="detail" class="detail">Allow the microphone, then pluck one string at a time.</p>
+    <p id="live" class="sr" role="status"></p>
+    <button id="start" class="start">Start tuning</button>
+  </section>
+
+  <section id="strings" class="strings" aria-label="Strings, thickest to thinnest"></section>
+</main>
+
+<footer>
+  <div id="autoPanel" class="panel"><p>Pluck any string and it finds it. Tap a string to change its note.</p></div>
+  <div id="editPanel" class="panel" hidden>
+    <button id="hear">Hear it</button>
+    <div class="stepper">
+      <button id="down" aria-label="Lower this note"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <output id="editNote"></output>
+      <button id="up" aria-label="Raise this note"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <button id="auto">Auto</button>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
