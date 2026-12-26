@@ -5,7 +5,7 @@
 [hidden]{display:none!important}
 ::selection{background:var(--brass);color:var(--deep)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-body{height:100dvh;min-height:560px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 1rem/1.4 M,system-ui,sans-serif;transition:background-color .35s cubic-bezier(.16,1,.3,1);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 1rem/1.4 M,system-ui,sans-serif;transition:background-color .35s cubic-bezier(.16,1,.3,1);font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
 /* the whole room turns green: readable from across a chair */
 body.ok{--bg:#0b4a30;--deep:#07351f;--line:#37805c;--soft:#bfe6cf}
 header,main,footer{width:100%;max-width:860px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left))}
@@ -18,7 +18,7 @@ select{appearance:none;font-weight:800;font-size:1.05rem;padding:0 44px 0 16px;m
 .a4{color:var(--soft);white-space:nowrap}
 .a4 input{width:3.4em;text-align:center;color:var(--ink);appearance:textfield;-moz-appearance:textfield}
 .a4 input::-webkit-inner-spin-button{appearance:none}
-main{flex:1;min-height:0;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}
 .stage{text-align:center;padding-block:clamp(8px,2.5vh,28px) 12px}
 .note{font-weight:800;font-size:clamp(4.5rem,15vh,8.5rem);line-height:1;letter-spacing:-.04em}
 .note .pick{display:inline-block;height:.8em;margin-block:.1em;fill:var(--brass);vertical-align:top}
@@ -39,7 +39,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .start:hover{background:#ffcd72}
 .strings{flex:1;min-height:150px;display:grid;grid-template-columns:repeat(6,1fr)}
 .string{position:relative;display:flex;flex-direction:column;align-items:center;background:none;border-radius:0;padding:0;min-width:0}
-.string svg.wire{flex:1;min-height:0;width:100%;overflow:visible}
+.string svg.wire{flex:1 0 60px;height:0;width:100%;overflow:visible}
 .wire path{fill:none;stroke:#c98d52;stroke-width:var(--w);vector-effect:non-scaling-stroke;transform-box:view-box;transform-origin:50% 50%;transform:scaleX(.01)}
 .string:nth-child(n+4) .wire path{stroke:#ded6d8}
 .string.active .wire path{stroke:var(--brass);animation:ring .09s linear infinite alternate}
@@ -64,6 +64,5 @@ footer{padding-block:8px max(16px,env(safe-area-inset-bottom))}
 .stepper svg{stroke:currentColor;stroke-width:3}
 .stepper output{min-width:2.6em;font-weight:800;font-size:1.375rem;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-height:560px) and (orientation:landscape){body{height:auto}}
 .panel button{white-space:nowrap}
 @media (max-width:400px){.panel{gap:8px}.panel button{padding:0 12px}.stepper button{width:44px;padding:0}.stepper output{min-width:2.3em}}
